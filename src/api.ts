@@ -58,6 +58,13 @@ const handleResponseReceive = (response: AxiosResponse) => {
 
 const handleResponseError = (errorResp: AxiosError<APIError>) => {
   const status = errorResp.response?.status;
+  if (
+    status === 503 &&
+    errorResp.response?.data?.code === "MAINTENANCE" &&
+    typeof window !== "undefined"
+  ) {
+    window.dispatchEvent(new Event("maintenanceBlocked"));
+  }
 
   if (
     status === HTTP_STATUS_UNAUTHORIZED &&

@@ -1,3 +1,4 @@
+import { MaintenanceGate } from "@component/Maintenance";
 import { AuthProvider } from "@auth";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import { CurrencyProvider } from "currency";
@@ -21,7 +22,9 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
       <Provider store={store}>
         <AuthProvider>
           <CurrencyProvider>
-            <Component {...pageProps} />
+            <MaintenanceGate>
+              <Component {...pageProps} />
+            </MaintenanceGate>
           </CurrencyProvider>
         </AuthProvider>
       </Provider>

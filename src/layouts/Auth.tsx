@@ -1,3 +1,4 @@
+import AnnouncementBanner from "@component/Headers/AnnouncementBanner";
 import FooterSmall from "@component/Footers/FooterSmall";
 import Navbar from "@component/Navbars/AuthNavbar";
 
@@ -8,7 +9,10 @@ type PropType = {
 const Auth = ({ children }: PropType) => {
   return (
     <>
-      <Navbar />
+      <AnnouncementBanner />
+      <div className="relative">
+        <Navbar />
+      </div>
       <main>
         <section className="relative w-full h-full py-40 min-h-screen">
           <div

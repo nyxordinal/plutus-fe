@@ -1,3 +1,4 @@
+import useAuth from "@auth";
 import UserDropdown from "@component/Dropdowns/UserDropdown";
 import { useTranslation } from "locale/translator";
 import Link from "next/link";
@@ -7,6 +8,7 @@ import { useState } from "react";
 const Sidebar = () => {
   const [collapseShow, setCollapseShow] = useState("hidden");
   const router = useRouter();
+  const { user } = useAuth();
   const { translate } = useTranslation();
   return (
     <>
@@ -159,6 +161,16 @@ const Sidebar = () => {
             {/* Navigation */}
             <ul className="md:flex-col md:min-w-full flex flex-col list-none">
               <li className="items-center">
+                {user.is_admin && (
+                  <Link href="/admin/announcement">
+                    <a className="text-xs uppercase py-3 font-bold block text-blueGray-700">
+                      <i className="fas fa-bullhorn mr-2" aria-hidden="true" />
+                      {router.locale === "id"
+                        ? "Pengumuman & Pemeliharaan"
+                        : "Announcements & Maintenance"}
+                    </a>
+                  </Link>
+                )}
                 <Link href="/setting">
                   <a
                     href="#pablo"

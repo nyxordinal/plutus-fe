@@ -173,6 +173,7 @@ export const AuthProvider: FC<{ children: any }> = ({ children }) => {
         name: loginResponse.name,
         email: loginResponse.email,
         currency: loginResponse.currency,
+        is_admin: loginResponse.is_admin,
       };
       const token: string = headers[AUTH_TOKEN_KEY] || "";
       if (token) {

@@ -1,3 +1,4 @@
+import AnnouncementBanner from "@component/Headers/AnnouncementBanner";
 import FooterAdmin from "@component/Footers/FooterAdmin";
 import HeaderStats from "@component/Headers/HeaderStats";
 import AdminNavbar from "@component/Navbars/AdminNavbar";
@@ -22,6 +23,7 @@ const AdminDashboard = ({
   return (
     <>
       <Sidebar />
+      <AnnouncementBanner className="md:ml-64" />
       <div className="relative md:ml-64 bg-blueGray-100">
         <AdminNavbar />
         <HeaderStats

@@ -8,6 +8,7 @@ export interface APIResponse<T> {
 }
 
 export interface APIError {
+  code?: string;
   message: string;
 }
 
@@ -24,6 +25,7 @@ export interface ServiceResponse<T = any> {
 }
 
 export interface LoginResponse {
+  is_admin?: boolean;
   id: number;
   name: string;
   email: string;
