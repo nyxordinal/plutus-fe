@@ -1,0 +1,90 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: #f1f5f9;
+  color: #17263b;
+}
+
+.card {
+  width: 100%;
+  max-width: 28rem;
+  padding: clamp(1.5rem, 5vw, 2rem);
+  border: 1px solid #dbe3ee;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, .1);
+}
+
+.brand {
+  color: #1d4ed8;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: .75rem;
+}
+
+.card h1 {
+  font-size: 1.65rem;
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 0 0 .75rem;
+  color: inherit;
+}
+
+.card p {
+  margin: 0 0 1.25rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.primary {
+  display: block;
+  width: 100%;
+  padding: .8rem 1rem;
+  border: 0;
+  border-radius: .6rem;
+  background: #1d4ed8;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary:hover { background: #1e40af; color: #fff; }
+.primary:disabled { opacity: .65; cursor: wait; }
+.primary:focus-visible, .switch:focus-visible, .form input:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+.switch {
+  color: #1d4ed8;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+.form, .form label {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.form { gap: 1rem; }
+.form input {
+  border: 1px solid #94a3b8;
+  border-radius: .5rem;
+  padding: .65rem;
+  color: #17263b;
+  background: #fff;
+}
+
+.card .error { color: #b91c1c; margin-top: 1rem; }
