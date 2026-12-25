@@ -34,7 +34,8 @@ export default function SSOLogin() {
         <form onSubmit={setup} className={styles.form}>
           {link ? <>
             <label>Existing email<input type="email" required value={email} onChange={e => setEmail(e.target.value)} /></label>
-            <label>Existing password<input type="password" required autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} /></label>
+            <label>Existing password<input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} /></label>
+            <small>Leave blank only for an SSO-created account with the same verified email.</small>
           </> : <label>Name<input required maxLength={100} value={name} onChange={e => setName(e.target.value)} /></label>}
           <button disabled={busy} className={styles.primary}>Connect account</button>
         </form>
