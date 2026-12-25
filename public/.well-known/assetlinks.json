@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.nyxordinal.plutusapp",
+      "sha256_cert_fingerprints": [
+        "F7:F4:FF:B1:60:1E:0D:3A:57:4A:E0:08:9F:C0:2E:E4:3E:81:20:28:59:0F:11:FB:18:28:B9:9A:9A:10:B9:B6"
+      ]
+    }
+  }
+]
