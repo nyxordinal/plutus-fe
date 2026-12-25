@@ -1,3 +1,4 @@
+import { ssoEnabled, ssoRequest } from "./sso";
 import Loader from "@component/Loader/Loader";
 import { AuthAPI } from "@api";
 import {
@@ -102,6 +103,15 @@ export const AuthProvider: FC<{ children: any }> = ({ children }) => {
   }, [router]);
 
   useEffect(() => {
+    if (ssoEnabled) {
+      ssoRequest("session").then(session => {
+        if (session.state === "authenticated" && session.user) {
+          setUser(session.user as User);
+          updateCurrency(session.user.currency);
+        } else clearSession();
+      }).catch(() => { clearSession(); }).finally(() => setLoading(false));
+      return;
+    }
     function loadUserFromCookies() {
       if (!hasValidTokenCookie()) {
         if (getUserCookie()) clearSession();
@@ -121,7 +131,7 @@ export const AuthProvider: FC<{ children: any }> = ({ children }) => {
   }, []);
 
   useEffect(() => {
-    if (loading || !user.id) return;
+    if (ssoEnabled || loading || !user.id) return;
 
     const verifySession = () => {
       if (!hasValidTokenCookie()) expireSession();
@@ -201,6 +211,14 @@ export const AuthProvider: FC<{ children: any }> = ({ children }) => {
   };
 
   const logout = () => {
+    if (ssoEnabled) {
+      ssoRequest("logout", {}).then(() => {
+        clearSession();
+        setUser(DefaultUser);
+        window.location.replace("/login?sso=signed-out");
+      }).catch(() => window.alert("Sign-out failed. Please try again."));
+      return;
+    }
     clearSession();
     setUser(DefaultUser);
     window.location.pathname = "/login";
@@ -271,6 +289,11 @@ export const ProtectRoute = (
     useEffect(() => {
       if (loading) return;
 
+      if (ssoEnabled && (router.pathname === "/register" || router.pathname.startsWith("/password/"))) {
+        router.replace("/login");
+        return;
+      }
+
       if (isAuthRoute) {
         if (isAuthenticated) {
           router.replace("/dashboard");
@@ -283,7 +306,7 @@ export const ProtectRoute = (
       }
     }, [loading, isAuthenticated, isAuthRoute, router]);
 
-    if (loading) {
+    if (loading || (ssoEnabled && (router.pathname === "/register" || router.pathname.startsWith("/password/")))) {
       return <Loader />;
     }
 

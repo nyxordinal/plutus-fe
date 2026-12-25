@@ -1,3 +1,5 @@
+import { ssoEnabled } from "../sso";
+import SSOLogin from "../SSOLogin";
 import useAuth, { ProtectRoute } from "@auth";
 import Loader from "@component/Loader/Loader";
 import SnackbarAlert from "@component/SnackbarAlert/SnackbarAlert";
@@ -59,6 +61,8 @@ const Login = () => {
     if (consumeSessionExpiredNotice())
       openSnackbar("warning", translate("sessionExpired"));
   }, []);
+
+  if (ssoEnabled && !isAuthenticated) return <SSOLogin />;
 
   return isAuthenticated ? (
     <Loader />

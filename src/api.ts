@@ -2,6 +2,7 @@ import {
   HTTP_STATUS_UNAUTHORIZED,
   PUBLIC_API_PATHS,
 } from "@interface/constant";
+import { ssoEnabled } from "./sso";
 import { APIError } from "@interface/http.interface";
 import { getTokenCookie, hasValidTokenCookie } from "@service/cookie.service";
 import { expireSession } from "@service/session.service";
@@ -32,6 +33,7 @@ const isPublicPath = (url = ""): boolean =>
 
 const handleRequestSend = (config: AxiosRequestConfig) => {
   const modifiedconfig = config;
+  if (ssoEnabled) { modifiedconfig.withCredentials = true; return modifiedconfig; }
 
   if (!isPublicPath(config.url) && !hasValidTokenCookie()) {
     expireSession();
@@ -81,10 +83,12 @@ const handleResponseError = (errorResp: AxiosError<APIError>) => {
 
 export const API: AxiosInstance = axios.create({
   baseURL: baseAPIv1 || "",
+  withCredentials: ssoEnabled,
   headers: { Accept: "application/json" },
 });
 export const AuthAPI: AxiosInstance = axios.create({
   baseURL: baseAPIv1 || "",
+  withCredentials: ssoEnabled,
   headers: { Accept: "application/json" },
 });
 
